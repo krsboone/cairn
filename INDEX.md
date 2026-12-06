@@ -1,6 +1,6 @@
 # Cairn Index
 
-*9 entries — last updated 2026-11-07*
+*11 entries — last updated 2026-12-06*
 
 ---
 
@@ -16,6 +16,8 @@
 | [kalshi-production-base-url](entries/kalshi/production-base-url.md) | Production API fails or redirects depending on base URL used | high | api-behavior |
 | [kalshi-order-endpoint-v2-migration](entries/kalshi/order-endpoint-v2-migration.md) | 410 deprecated_v1_order_endpoint on every order placement | high | schema |
 | [kalshi-exchange-sharding-collateral](entries/kalshi/exchange-sharding-collateral.md) | 404 insufficient_shard_balance / 'Exchange user not found' on every order despite a funded account | high | api-behavior |
+| [kalshi-taker-fee-fractional](entries/kalshi/taker-fee-fractional.md) | Taker fees come back as fractions of a cent, not rounded up to a whole cent per order | medium | data-semantics |
+| [kalshi-markets-list-price-snapshot](entries/kalshi/markets-list-price-snapshot.md) | yes_ask / yes_bid from GET /markets trail the market by up to ~30s — a snapshot, not a live quote | high | timing |
 
 ### Kraken
 | ID | Symptom | Severity | Category |
@@ -37,10 +39,12 @@
 - [kalshi-production-base-url](entries/kalshi/production-base-url.md)
 - [kalshi-order-endpoint-v2-migration](entries/kalshi/order-endpoint-v2-migration.md)
 - [kalshi-exchange-sharding-collateral](entries/kalshi/exchange-sharding-collateral.md)
+- [kalshi-markets-list-price-snapshot](entries/kalshi/markets-list-price-snapshot.md)
 
 **Medium** (wastes significant time, non-obvious)
 - [kalshi-order-price-field-required](entries/kalshi/order-price-field-required.md)
 - [kalshi-market-publish-delay](entries/kalshi/market-publish-delay.md)
+- [kalshi-taker-fee-fractional](entries/kalshi/taker-fee-fractional.md)
 - [kraken-ohlc-price-staleness](entries/kraken/ohlc-price-staleness.md)
 - [pubnub-set-channel-members-uuid-wrapper](entries/pubnub/set-channel-members-uuid-wrapper.md)
 
@@ -52,6 +56,6 @@
 |---|---|
 | `authentication` | kalshi-signing-path-prefix |
 | `api-behavior` | kalshi-production-base-url, kalshi-exchange-sharding-collateral |
-| `data-semantics` | kalshi-fill-cost-sell-semantics |
+| `data-semantics` | kalshi-fill-cost-sell-semantics, kalshi-taker-fee-fractional |
 | `schema` | kalshi-order-price-field-required, kalshi-order-endpoint-v2-migration, pubnub-set-channel-members-uuid-wrapper |
-| `timing` | kalshi-market-publish-delay, kraken-ohlc-price-staleness |
+| `timing` | kalshi-market-publish-delay, kalshi-markets-list-price-snapshot, kraken-ohlc-price-staleness |
